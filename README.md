@@ -1,2 +1,40 @@
-# UniversityLectureHub--
-University Lecture Hub (Midād): An Arabic academic lecture platform featuring student and instructor spaces, authentication, API, and database support.
+# مِداد — منصة المحاضرات الجامعية
+
+منصة عربية للطلاب والمدرّسين: مشاهدة المحاضرات، حفظ التقدّم، حلّ الاختبارات، ومراجعة الحضور.
+
+## محتويات المشروع
+
+- `artifacts/lecture-hub` — واجهة الطلاب والمدرّسين.
+- `artifacts/api-server` — واجهة API وتسجيل الدخول.
+- `lib/db` — مخطط قاعدة بيانات PostgreSQL.
+- `lib/api-spec` — عقد API ومولّد ملفات العميل والتحقق.
+
+## التشغيل على Replit
+
+افتح المشروع في Replit واترك سير العملين **web** و **API Server** يعملان. Replit يمرر الطلبات للواجهة والخادم ويجهز متغيرات التشغيل.
+
+تحتاج المنصة إلى قاعدة بيانات PostgreSQL ومفاتيح Clerk. تُدار هذه القيم في أسرار المشروع، ولا ترفعها إلى GitHub. عند تشغيل قاعدة بيانات جديدة في بيئة تطوير، طبّق المخطط بالأمر:
+
+```sh
+pnpm --filter @workspace/db run push
+```
+
+بعد النشر، أضف محاضرات من لوحة التدريس. الوصول إلى اللوحة يتطلب أن يكون دور المستخدم `admin` أو `instructor` في بيانات Clerk العامة.
+
+## رفع الملفات إلى GitHub
+
+1. فك ضغط ملف المشروع.
+2. أنشئ مستودعاً جديداً على GitHub.
+3. ارفع محتويات مجلد المشروع إلى المستودع، مع ملفات الإعداد المخفية.
+4. لا ترفع ملفات `.env` أو مفاتيح الخدمات؛ ملف `.env.example` يذكر أسماء المتغيرات المطلوبة فقط.
+
+GitHub يحفظ مصدر المشروع ويشغّل فحص TypeScript عبر GitHub Actions. هذا التطبيق يحتاج خادماً وقاعدة بيانات وتسجيل دخول، لذلك لا يعمل كاستضافة GitHub Pages ثابتة؛ استخدم Replit لنشر الموقع.
+
+## فحص المشروع
+
+```sh
+pnpm install
+pnpm run typecheck
+```
+
+يتطلب المشروع Node.js 24 و pnpm 10.
